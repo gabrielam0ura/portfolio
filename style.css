@@ -93,3 +93,18 @@
     flex-shrink: 0;
   }
 }
+
+@media (max-width: 768px) {
+  .top #sound {
+    display: inline-flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    position: relative;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: auto;
+    white-space: nowrap;
+    z-index: 100;
+  }
+}
