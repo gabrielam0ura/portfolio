@@ -124,19 +124,19 @@ async function playSound(freq = 440) {
   }
 }
 
-// Ativar e desativar som
-$('#sound').addEventListener('click', () => {
+$('#sound').addEventListener('click', async () => {
   sound = !sound;
 
   $('#sound').textContent =
     'SOM: ' + (sound ? 'LIGADO' : 'DESLIGADO');
 
-  // Som ao ativar
   if (sound) {
+    audioCtx ??= new (window.AudioContext || window.webkitAudioContext)();
+
+    await audioCtx.resume();
     playSound(520);
   }
 });
-
 // Som ao clicar em links e botões
 document.querySelectorAll('a, button').forEach(el => {
   // Evita som duplicado no botão de áudio
